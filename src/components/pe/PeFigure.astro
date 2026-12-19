@@ -1226,7 +1226,10 @@ const { name } = Astro.props;
     gap: 0.55rem;
     min-width: 0;
   }
+  /* The site sets min-width: 0 on everything, so without flex: none the
+     label shrinks below its own text and the track is drawn over it. */
   .pe .slider label {
+    flex: none;
     color: var(--ink-2);
     font-size: 0.88rem;
     white-space: nowrap;
@@ -1882,6 +1885,15 @@ const { name } = Astro.props;
     .pe .mx {
       gap: 0.3em 0.6em;
       padding: 0.4em 0.5em;
+    }
+    /* On a phone the label gets its own line and the track takes the full
+       width under it, so a long label never squeezes the track. */
+    .pe .slider {
+      flex-wrap: wrap;
+      row-gap: 0.25rem;
+    }
+    .pe .slider label {
+      flex-basis: 100%;
     }
   }
 

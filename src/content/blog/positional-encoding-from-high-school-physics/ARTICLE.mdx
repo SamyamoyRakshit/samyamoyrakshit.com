@@ -705,7 +705,7 @@ One matrix, built from $k$ alone, turns every stamp into the stamp three positio
 - **It is added once, at the input.** Later layers see it only because the residual connections carry it forward.
 - **"May" extrapolate.** The paper chose sinusoids because they "may allow the model to extrapolate to sequence lengths longer than the ones encountered during training". Later tests found that this works poorly in practice (Press et al., 2021, the ALiBi paper).
 - **It is not the only option.** BERT and GPT-2 learn a table of position vectors instead, and so do the [BERT](/blog/bert-from-scratch/) and [GPT-2](/blog/gpt2-from-scratch/) rebuilds on this site.
-- **RoPE is the same turn, used differently.** Rotary position embedding (Su et al., 2021), used in Llama, takes the rotation from section 8 and applies it to the query and key vectors inside every attention layer. There, the attention score depends on the offset by construction. The sinusoidal encoding is the older idea it grew from.
+- **RoPE is the same turn, used differently.** Rotary position embedding (Su et al., 2021), used in Llama, takes the rotation from section 8 and applies it to the query and key vectors inside every attention layer. There, the attention score depends on the offset by construction. The sinusoidal encoding is the older idea it grew from. The [Llama 2](/blog/llama2-from-scratch/#4-rope-turn-q-and-k-instead-of-adding-a-position) rebuild on this site works it through by hand, on q and k pairs of any length, not only on the unit circle.
 - **ALiBi skips the stamp.** It adds nothing to the word vectors. It lowers each attention score by an amount that grows with the distance between the two words.
 
 ## 13. The whole idea on one screen

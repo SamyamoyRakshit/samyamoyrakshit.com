@@ -176,7 +176,7 @@ export const toolkit: ToolkitGroup[] = [
   { heading: 'Languages', items: ['Python', 'SQL'] },
   {
     heading: 'Deep learning',
-    items: ['PyTorch', 'Transformers', 'BERT', 'GPT', 'Vision Transformers'],
+    items: ['PyTorch', 'Transformers', 'BERT', 'GPT', 'Llama', 'Vision Transformers'],
   },
   {
     heading: 'Generative and agentic',
